@@ -3,10 +3,16 @@ import itertools
 
 redTiles=[]
 contiLine = {'v':[],'h':[]}
+
 biggestArea=0
 with open("testinput", "r") as iFile:
     for l in iFile:
         redTiles.append(tuple(int(c) for c in l.strip().split(",")))
+
+# Get mat line and col by sorting and getting the last value
+redTiles = sorted(redTiles, key=lambda x: (x[0], x[1]))
+maxLine = redTiles[-1][0]
+maxCol = redTiles[-1][1]
 
 # Generate continuous line
 for tilePair in itertools.combinations(redTiles, 2):
